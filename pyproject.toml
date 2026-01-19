@@ -7,10 +7,13 @@ name = "pilot"
 version = "0.1.0"
 description = ""
 requires-python = ">=3.9"
-dependencies = []
+dependencies = [
+    "sqlalchemy>=2.0",
+    "pymysql>=1.1",
+]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "pytest-asyncio"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -27,6 +27,10 @@ ENV/
 
 # IDE
 .idea/
+*.iml
+*.ipr
+*.iws
+out/
 .vscode/
 *.swp
 *.swo
