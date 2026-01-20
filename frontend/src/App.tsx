@@ -1,0 +1,30 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Layout } from '@/components/Layout';
+import { RequestList } from '@/pages/RequestList';
+import { RequestForm } from '@/pages/RequestForm';
+import { RequestDetail } from '@/pages/RequestDetail';
+import { PortList } from '@/pages/PortList';
+import { PortForm } from '@/pages/PortForm';
+
+const queryClient = new QueryClient();
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<RequestList />} />
+            <Route path="/requests/new" element={<RequestForm />} />
+            <Route path="/requests/:id" element={<RequestDetail />} />
+            <Route path="/ports" element={<PortList />} />
+            <Route path="/ports/new" element={<PortForm />} />
+          </Routes>
+        </Layout>
+      </BrowserRouter>
+    </QueryClientProvider>
+  );
+}
+
+export default App;

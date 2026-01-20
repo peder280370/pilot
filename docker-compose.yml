@@ -1,22 +1,21 @@
 services:
-  mariadb:
-    image: mariadb:11
-    container_name: pilot_mariadb
+  postgres:
+    image: postgres:16
+    container_name: pilot_postgres
     restart: unless-stopped
     environment:
-      MARIADB_ROOT_PASSWORD: root_secret
-      MARIADB_DATABASE: pilot_db
-      MARIADB_USER: pilot
-      MARIADB_PASSWORD: pilot_secret
+      POSTGRES_PASSWORD: pilot_secret
+      POSTGRES_DB: pilot_db
+      POSTGRES_USER: pilot
     ports:
-      - "3306:3306"
+      - "5432:5432"
     volumes:
-      - pilot_mariadb_data:/var/lib/mysql
+      - pilot_postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      test: ["CMD-SHELL", "pg_isready -U pilot -d pilot_db"]
       interval: 10s
       timeout: 5s
       retries: 3
 
 volumes:
-  pilot_mariadb_data:
+  pilot_postgres_data:
