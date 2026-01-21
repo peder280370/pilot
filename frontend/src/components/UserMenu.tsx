@@ -1,6 +1,6 @@
 import { LogOut, Settings, User } from 'lucide-react';
 import { useAuth } from '@/auth/AuthContext';
-import { getAccountUrl } from '@/auth/keycloak';
+import { openAccountManagement } from '@/auth/keycloak';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -40,16 +40,9 @@ export function UserMenu() {
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <a
-            href={getAccountUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cursor-pointer"
-          >
-            <Settings className="mr-2 h-4 w-4" />
-            Settings
-          </a>
+        <DropdownMenuItem onClick={openAccountManagement} className="cursor-pointer">
+          <Settings className="mr-2 h-4 w-4" />
+          Settings
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={logout} className="cursor-pointer">

@@ -33,6 +33,6 @@ export function getAuthUser(): AuthUser | null {
   };
 }
 
-export function getAccountUrl(): string {
-  return `${keycloakConfig.url}/realms/${keycloakConfig.realm}/account`;
+export function openAccountManagement(): void {
+  keycloak.accountManagement();
 }

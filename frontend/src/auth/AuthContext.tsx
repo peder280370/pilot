@@ -4,6 +4,7 @@ import {
   useEffect,
   useState,
   useCallback,
+  useRef,
   type ReactNode,
 } from 'react';
 import { keycloak, getAuthUser, type AuthUser } from './keycloak';
@@ -28,8 +29,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [token, setToken] = useState<string | null>(null);
+  const initCalled = useRef(false);
 
   useEffect(() => {
+    if (initCalled.current) return;
+    initCalled.current = true;
+
     keycloak
       .init({
         onLoad: 'check-sso',
