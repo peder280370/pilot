@@ -5,6 +5,7 @@ from fastapi import FastAPI, Depends, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
+from pilot.auth import AuthenticatedUser, CurrentUser
 from pilot.database import get_db, init_db
 from pilot.models import Port, PilotServiceRequest, RequestStatus
 from pilot.schemas import (
@@ -33,16 +34,26 @@ app.add_middleware(
 )
 
 
+@app.get("/me")
+def get_current_user_info(user: AuthenticatedUser) -> CurrentUser:
+    return user
+
+
 # Port endpoints
 
+
 @app.get("/ports", response_model=list[PortResponse])
-def list_ports(db: Annotated[Session, Depends(get_db)]) -> list[Port]:
+def list_ports(
+    user: AuthenticatedUser,
+    db: Annotated[Session, Depends(get_db)],
+) -> list[Port]:
     return db.query(Port).all()
 
 
 @app.post("/ports", response_model=PortResponse, status_code=201)
 def create_port(
     port: PortCreate,
+    user: AuthenticatedUser,
     db: Annotated[Session, Depends(get_db)],
 ) -> Port:
     db_port = Port(**port.model_dump())
@@ -54,8 +65,10 @@ def create_port(
 
 # Pilot Service Request endpoints
 
+
 @app.get("/requests", response_model=list[PilotServiceRequestResponse])
 def list_requests(
+    user: AuthenticatedUser,
     db: Annotated[Session, Depends(get_db)],
     status: Annotated[RequestStatus | None, Query()] = None,
     port_id: Annotated[int | None, Query()] = None,
@@ -71,6 +84,7 @@ def list_requests(
 @app.post("/requests", response_model=PilotServiceRequestResponse, status_code=201)
 def create_request(
     request: PilotServiceRequestCreate,
+    user: AuthenticatedUser,
     db: Annotated[Session, Depends(get_db)],
 ) -> PilotServiceRequest:
     db_request = PilotServiceRequest(**request.model_dump())
@@ -83,6 +97,7 @@ def create_request(
 @app.get("/requests/{request_id}", response_model=PilotServiceRequestResponse)
 def get_request(
     request_id: str,
+    user: AuthenticatedUser,
     db: Annotated[Session, Depends(get_db)],
 ) -> PilotServiceRequest:
     db_request = db.query(PilotServiceRequest).filter(
@@ -97,6 +112,7 @@ def get_request(
 def update_request(
     request_id: str,
     request: PilotServiceRequestUpdate,
+    user: AuthenticatedUser,
     db: Annotated[Session, Depends(get_db)],
 ) -> PilotServiceRequest:
     db_request = db.query(PilotServiceRequest).filter(
@@ -117,6 +133,7 @@ def update_request(
 @app.delete("/requests/{request_id}", status_code=204)
 def delete_request(
     request_id: str,
+    user: AuthenticatedUser,
     db: Annotated[Session, Depends(get_db)],
 ) -> None:
     db_request = db.query(PilotServiceRequest).filter(

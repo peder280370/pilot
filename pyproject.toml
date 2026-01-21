@@ -13,6 +13,8 @@ dependencies = [
     "fastapi",
     "uvicorn[standard]",
     "pydantic",
+    "python-jose[cryptography]>=3.3",
+    "httpx>=0.27",
 ]
 
 [project.optional-dependencies]

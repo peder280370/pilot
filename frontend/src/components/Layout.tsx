@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
+import { UserMenu } from '@/components/UserMenu';
 
 const navItems = [
   { path: '/', label: 'Requests' },
@@ -17,9 +18,9 @@ export function Layout({ children }: LayoutProps) {
 
   return (
     <div className="flex min-h-screen">
-      <aside className="w-64 border-r bg-muted/30 p-4">
+      <aside className="flex w-64 flex-col border-r bg-muted/30 p-4">
         <h1 className="mb-6 text-xl font-bold">Pilot Service</h1>
-        <nav className="space-y-1">
+        <nav className="flex-1 space-y-1">
           {navItems.map((item) => (
             <Link
               key={item.path}
@@ -35,6 +36,9 @@ export function Layout({ children }: LayoutProps) {
             </Link>
           ))}
         </nav>
+        <div className="border-t pt-4">
+          <UserMenu />
+        </div>
       </aside>
       <main className="flex-1 p-6">{children}</main>
     </div>
