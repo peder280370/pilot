@@ -63,6 +63,31 @@ def create_port(
     return db_port
 
 
+@app.get("/ports/{port_id}", response_model=PortResponse)
+def get_port(
+    port_id: int,
+    user: AuthenticatedUser,
+    db: Annotated[Session, Depends(get_db)],
+) -> Port:
+    db_port = db.query(Port).filter(Port.id == port_id).first()
+    if db_port is None:
+        raise HTTPException(status_code=404, detail="Port not found")
+    return db_port
+
+
+@app.delete("/ports/{port_id}", status_code=204)
+def delete_port(
+    port_id: int,
+    user: AuthenticatedUser,
+    db: Annotated[Session, Depends(get_db)],
+) -> None:
+    db_port = db.query(Port).filter(Port.id == port_id).first()
+    if db_port is None:
+        raise HTTPException(status_code=404, detail="Port not found")
+    db.delete(db_port)
+    db.commit()
+
+
 # Pilot Service Request endpoints
 
 

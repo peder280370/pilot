@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { usePorts } from '@/hooks/usePorts';
+import { usePorts, useDeletePort } from '@/hooks/usePorts';
 import { Button } from '@/components/ui/button';
 import {
   Table,
@@ -12,6 +12,13 @@ import {
 
 export function PortList() {
   const { data: ports, isLoading } = usePorts();
+  const deletePort = useDeletePort();
+
+  const handleDelete = (id: number) => {
+    if (confirm('Are you sure you want to delete this port?')) {
+      deletePort.mutate(id);
+    }
+  };
 
   return (
     <div>
@@ -33,6 +40,7 @@ export function PortList() {
               <TableHead>Name</TableHead>
               <TableHead>Country</TableHead>
               <TableHead>UN/LOCODE</TableHead>
+              <TableHead className="w-32">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -41,6 +49,21 @@ export function PortList() {
                 <TableCell className="font-medium">{port.name}</TableCell>
                 <TableCell>{port.country}</TableCell>
                 <TableCell>{port.unlocode || '-'}</TableCell>
+                <TableCell>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" asChild>
+                      <Link to={`/ports/${port.id}`}>View</Link>
+                    </Button>
+                    <Button
+                      variant="destructive"
+                      size="sm"
+                      onClick={() => handleDelete(port.id)}
+                      disabled={deletePort.isPending}
+                    >
+                      Delete
+                    </Button>
+                  </div>
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>

@@ -4,9 +4,7 @@ import { UserMenu } from '@/components/UserMenu';
 
 const navItems = [
   { path: '/', label: 'Requests' },
-  { path: '/requests/new', label: 'New Request' },
   { path: '/ports', label: 'Ports' },
-  { path: '/ports/new', label: 'New Port' },
 ];
 
 interface LayoutProps {

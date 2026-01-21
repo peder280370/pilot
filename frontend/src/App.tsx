@@ -8,6 +8,7 @@ import { RequestForm } from '@/pages/RequestForm';
 import { RequestDetail } from '@/pages/RequestDetail';
 import { PortList } from '@/pages/PortList';
 import { PortForm } from '@/pages/PortForm';
+import { PortDetail } from '@/pages/PortDetail';
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,7 @@ function App() {
                 <Route path="/requests/:id" element={<RequestDetail />} />
                 <Route path="/ports" element={<PortList />} />
                 <Route path="/ports/new" element={<PortForm />} />
+                <Route path="/ports/:id" element={<PortDetail />} />
               </Routes>
             </Layout>
           </ProtectedRoute>
